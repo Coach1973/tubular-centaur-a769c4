@@ -1,0 +1,345 @@
+import React, { useState } from 'react';
+import { Shield, Smartphone, Zap, Heart, Brain, Skull, Sprout, Lock, Users, BarChart3, AlertTriangle, CheckCircle, XCircle, ArrowDown } from 'lucide-react';
+
+const DigitalProtectionCanvas = () => {
+  const [activeSection, setActiveSection] = useState('root');
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
+      {/* Header / Title Section */}
+      <header className="bg-slate-900 text-white p-8 text-center relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+           <div className="absolute top-10 left-10 w-32 h-32 bg-blue-500 rounded-full blur-3xl"></div>
+           <div className="absolute bottom-10 right-10 w-32 h-32 bg-red-500 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-4xl mx-auto">
+          <div className="inline-flex items-center justify-center p-2 bg-slate-800 rounded-full mb-4 border border-slate-700">
+            <span className="px-3 py-1 bg-red-500 text-xs font-bold rounded-full uppercase tracking-wide">緊急議題</span>
+            <span className="ml-2 text-sm text-slate-300">青少年心理健康危機報告</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight tracking-tight">
+            手機正在跟你打<br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">
+              「撫養權爭奪戰」
+            </span>
+          </h1>
+          <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+            看不見的敵人・上癮的演算法・失去的孩子
+          </p>
+        </div>
+      </header>
+
+      {/* Navigation / Metaphor Guide */}
+      <div className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div className="max-w-5xl mx-auto flex justify-around p-4 text-xs md:text-sm font-bold overflow-x-auto">
+          <button 
+            onClick={() => document.getElementById('roots').scrollIntoView({ behavior: 'smooth' })}
+            className="flex items-center space-x-2 text-slate-600 hover:text-red-600 transition-colors whitespace-nowrap px-2"
+          >
+            <Users size={16} /> <span>樹根：撫養權危機</span>
+          </button>
+          <button 
+             onClick={() => document.getElementById('climate').scrollIntoView({ behavior: 'smooth' })}
+             className="flex items-center space-x-2 text-slate-600 hover:text-purple-600 transition-colors whitespace-nowrap px-2"
+          >
+            <Smartphone size={16} /> <span>氣候：演算法風暴</span>
+          </button>
+          <button 
+             onClick={() => document.getElementById('trunk').scrollIntoView({ behavior: 'smooth' })}
+             className="flex items-center space-x-2 text-slate-600 hover:text-orange-600 transition-colors whitespace-nowrap px-2"
+          >
+            <BarChart3 size={16} /> <span>樹幹：數據真相</span>
+          </button>
+          <button 
+             onClick={() => document.getElementById('branches').scrollIntoView({ behavior: 'smooth' })}
+             className="flex items-center space-x-2 text-slate-600 hover:text-green-600 transition-colors whitespace-nowrap px-2"
+          >
+            <Sprout size={16} /> <span>枝葉與果實：乾淨世界</span>
+          </button>
+        </div>
+      </div>
+
+      <main className="max-w-4xl mx-auto p-6 space-y-16">
+
+        {/* SECTION 1: THE ROOTS (Core Conflict) */}
+        <section id="roots" className="scroll-mt-24">
+          <div className="flex items-center mb-6">
+            <div className="bg-red-100 p-3 rounded-xl mr-4">
+              <Users className="text-red-600 w-8 h-8" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-slate-800">樹根：誰才是孩子的監護人？</h2>
+              <p className="text-slate-500">核心衝突與危機意識</p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+            <div className="grid md:grid-cols-2">
+              <div className="p-8 bg-slate-50 flex flex-col justify-center items-center text-center border-b md:border-b-0 md:border-r border-slate-100">
+                <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-inner mb-4 relative">
+                  <Smartphone className="w-12 h-12 text-slate-700" />
+                  <div className="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full animate-bounce">
+                    敵人
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold mb-2">隱形的爭奪者</h3>
+                <p className="text-slate-600 text-sm">手機、網路、社群媒體</p>
+                <div className="mt-4 text-xs bg-slate-200 px-3 py-1 rounded-full">單向傳遞資訊</div>
+              </div>
+              
+              <div className="p-8 relative">
+                <div className="absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2 bg-white border border-slate-200 rounded-full p-2 shadow-sm z-10 hidden md:block">
+                  <span className="text-red-500 font-black text-xl">VS</span>
+                </div>
+                <h3 className="text-lg font-bold mb-4 flex items-center">
+                  <span className="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                  正在失去的權利
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start">
+                    <XCircle className="w-5 h-5 text-red-400 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-700"><strong>撫養權：</strong> 孩子聽手機的，不聽父母的。</span>
+                  </li>
+                  <li className="flex items-start">
+                    <XCircle className="w-5 h-5 text-red-400 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-700"><strong>教育權：</strong> 碎片化資訊取代了系統教育。</span>
+                  </li>
+                  <li className="flex items-start">
+                    <AlertTriangle className="w-5 h-5 text-orange-400 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-700 italic">「孩子是一生的作品，卻正在被『看不見的力量』搶走。」</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: THE CLIMATE (The Algorithm) */}
+        <section id="climate" className="scroll-mt-24">
+          <div className="flex items-center mb-6">
+            <div className="bg-purple-100 p-3 rounded-xl mr-4">
+              <Zap className="text-purple-600 w-8 h-8" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-slate-800">氣候：有毒的演算法環境</h2>
+              <p className="text-slate-500">數位糖果機的運作機制</p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            {/* Card 1 */}
+            <div className="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+              <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+                <Skull size={64} />
+              </div>
+              <h3 className="text-lg font-bold mb-2 text-red-400">成癮機制</h3>
+              <p className="text-sm text-slate-300 mb-4">就像數位毒品，明知不好卻「無法自拔」。</p>
+              <div className="text-xs font-mono bg-white/10 p-2 rounded">
+                Status: 4歲童無法關機<br/>
+                Control: 失效
+              </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+              <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+                <Smartphone size={64} />
+              </div>
+              <h3 className="text-lg font-bold mb-2 text-orange-400">廣告導向</h3>
+              <p className="text-sm text-slate-300 mb-4">平台只在乎停留時間與廣告費，不在乎孩子未來。</p>
+              <div className="text-xs font-mono bg-white/10 p-2 rounded">
+                Goal: 最大化時間<br/>
+                User: 商品
+              </div>
+            </div>
+
+            {/* Card 3 */}
+            <div className="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+               <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+                <Brain size={64} />
+              </div>
+              <h3 className="text-lg font-bold mb-2 text-yellow-400">碎片化資訊</h3>
+              <p className="text-sm text-slate-300 mb-4">破壞專注力，只習慣短暫刺激，拒絕深度思考。</p>
+              <div className="text-xs font-mono bg-white/10 p-2 rounded">
+                Focus: 嚴重受損<br/>
+                Comm: 斷裂
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: THE TRUNK (Data Evidence) */}
+        <section id="trunk" className="scroll-mt-24">
+          <div className="flex items-center mb-6">
+            <div className="bg-orange-100 p-3 rounded-xl mr-4">
+              <BarChart3 className="text-orange-600 w-8 h-8" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-slate-800">樹幹：被侵蝕的生命力</h2>
+              <p className="text-slate-500">數據證實：上網時間 vs. 負面結果成「正比」</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-2xl shadow-lg border border-slate-100">
+            <h3 className="text-center font-bold text-slate-700 mb-6">手機使用時間增加的骨牌效應</h3>
+            
+            <div className="space-y-6">
+              {/* Visualization of Proportional Relationship */}
+              <div className="relative pt-6">
+                <div className="flex justify-between text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">
+                  <span>使用時間 (少)</span>
+                  <span>使用時間 (多)</span>
+                </div>
+                
+                {/* Bar 1: Depression */}
+                <div className="mb-4">
+                   <div className="flex justify-between mb-1">
+                      <span className="text-sm font-bold text-slate-700 flex items-center">
+                        <Heart className="w-4 h-4 mr-2 text-red-500" /> 憂鬱程度
+                      </span>
+                   </div>
+                   <div className="h-4 bg-slate-100 rounded-full overflow-hidden">
+                     <div className="h-full bg-gradient-to-r from-red-200 to-red-600 w-full origin-left transform scale-x-100 animate-pulse"></div>
+                   </div>
+                   <p className="text-xs text-right text-red-500 mt-1 font-bold">正比上升 ↗</p>
+                </div>
+
+                {/* Bar 2: Professional Help */}
+                 <div className="mb-4">
+                   <div className="flex justify-between mb-1">
+                      <span className="text-sm font-bold text-slate-700 flex items-center">
+                        <Users className="w-4 h-4 mr-2 text-blue-500" /> 尋求專業協助
+                      </span>
+                   </div>
+                   <div className="h-4 bg-slate-100 rounded-full overflow-hidden">
+                     <div className="h-full bg-gradient-to-r from-blue-200 to-blue-600 w-full origin-left transform scale-x-100"></div>
+                   </div>
+                    <p className="text-xs text-right text-blue-500 mt-1 font-bold">正比上升 ↗</p>
+                </div>
+
+                {/* Bar 3: Self Harm */}
+                 <div className="mb-4">
+                   <div className="flex justify-between mb-1">
+                      <span className="text-sm font-bold text-slate-700 flex items-center">
+                        <AlertTriangle className="w-4 h-4 mr-2 text-orange-500" /> 網路霸凌與自傷
+                      </span>
+                   </div>
+                   <div className="h-4 bg-slate-100 rounded-full overflow-hidden">
+                     <div className="h-full bg-gradient-to-r from-orange-200 to-orange-600 w-full origin-left transform scale-x-100"></div>
+                   </div>
+                    <p className="text-xs text-right text-orange-500 mt-1 font-bold">正比上升 ↗</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="mt-6 bg-red-50 p-4 rounded-lg border border-red-100">
+               <div className="flex items-center text-red-800 font-bold">
+                 <AlertTriangle className="w-5 h-5 mr-2" />
+                 <span>關鍵數據警示：</span>
+               </div>
+               <p className="mt-2 text-red-700 text-sm">
+                 臺灣統計顯示，網際網路時代，自殺人數增加了 <span className="text-2xl font-black">18</span> 倍。
+               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4: THE BRANCHES (Solution) */}
+        <section id="branches" className="scroll-mt-24">
+          <div className="flex items-center mb-6">
+            <div className="bg-green-100 p-3 rounded-xl mr-4">
+              <Sprout className="text-green-600 w-8 h-8" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-slate-800">枝葉與果實：奪回主導權</h2>
+              <p className="text-slate-500">家長與學校的共同行動方案</p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+             {/* Solution Header */}
+             <div className="bg-green-600 p-6 text-white text-center">
+               <h3 className="text-2xl font-bold flex items-center justify-center">
+                 <Shield className="w-6 h-6 mr-2" /> 建立「乾淨世界」防護網
+               </h3>
+               <p className="text-green-100 mt-2">提供無毒、健康的數位成長環境</p>
+             </div>
+
+             {/* Comparison Table */}
+             <div className="grid md:grid-cols-2">
+               {/* Bad Side */}
+               <div className="p-6 bg-slate-50 border-r border-slate-100 opacity-70">
+                 <h4 className="font-bold text-slate-500 mb-4 text-center border-b pb-2">一般社群平台</h4>
+                 <ul className="space-y-3 text-sm">
+                   <li className="flex items-center text-slate-600">
+                     <XCircle className="w-4 h-4 mr-2 text-red-400" /> 有成癮演算法
+                   </li>
+                    <li className="flex items-center text-slate-600">
+                     <XCircle className="w-4 h-4 mr-2 text-red-400" /> 色情、暴力內容不請自來
+                   </li>
+                    <li className="flex items-center text-slate-600">
+                     <XCircle className="w-4 h-4 mr-2 text-red-400" /> 商業廣告綁架注意力
+                   </li>
+                 </ul>
+               </div>
+
+               {/* Good Side */}
+               <div className="p-6 bg-green-50">
+                 <h4 className="font-bold text-green-700 mb-4 text-center border-b border-green-200 pb-2">Clean World (乾淨世界)</h4>
+                 <ul className="space-y-3 text-sm">
+                   <li className="flex items-center text-slate-800 font-medium">
+                     <CheckCircle className="w-4 h-4 mr-2 text-green-600" /> <span className="bg-green-200 px-1 rounded">無演算法</span> (No Addiction)
+                   </li>
+                    <li className="flex items-center text-slate-800 font-medium">
+                     <CheckCircle className="w-4 h-4 mr-2 text-green-600" /> 嚴格把關 (No Violence/Porn)
+                   </li>
+                    <li className="flex items-center text-slate-800 font-medium">
+                     <CheckCircle className="w-4 h-4 mr-2 text-green-600" /> 內容導向：品德、教育、孝順
+                   </li>
+                 </ul>
+               </div>
+             </div>
+             
+             {/* Action Steps */}
+             <div className="p-6 border-t border-slate-100">
+                <h4 className="font-bold text-slate-700 mb-4">家長行動三部曲：</h4>
+                <div className="flex flex-col md:flex-row gap-4">
+                  <div className="flex-1 bg-slate-100 rounded-lg p-4 text-center">
+                    <div className="w-8 h-8 bg-slate-800 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold">1</div>
+                    <div className="font-bold text-slate-800 mb-1">保持警覺</div>
+                    <p className="text-xs text-slate-500">不拿手機當保母，意識到環境影響。</p>
+                  </div>
+                  <div className="flex-1 bg-slate-100 rounded-lg p-4 text-center">
+                    <div className="w-8 h-8 bg-slate-800 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold">2</div>
+                    <div className="font-bold text-slate-800 mb-1">導入工具</div>
+                    <p className="text-xs text-slate-500">使用「乾淨世界」作為主要內容來源。</p>
+                  </div>
+                   <div className="flex-1 bg-slate-100 rounded-lg p-4 text-center">
+                    <div className="w-8 h-8 bg-slate-800 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold">3</div>
+                    <div className="font-bold text-slate-800 mb-1">共學陪伴</div>
+                    <p className="text-xs text-slate-500">一起觀看健康內容，恢復親子溝通。</p>
+                  </div>
+                </div>
+             </div>
+          </div>
+        </section>
+
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-400 text-center p-12 mt-16">
+        <div className="max-w-2xl mx-auto">
+          <Heart className="w-12 h-12 text-red-500 mx-auto mb-4 animate-pulse" />
+          <h3 className="text-2xl font-bold text-white mb-2">奪回孩子的教育主導權</h3>
+          <p className="mb-6">孩子不是實驗品，是一生的事業。</p>
+          <button className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full transition-colors">
+            立即行動：為孩子創造乾淨環境
+          </button>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default DigitalProtectionCanvas;
